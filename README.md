@@ -1,20 +1,23 @@
-# Poetic Phrase Generator
-Create AI-generated witty and satirical poetic phrases about your favourite activities and places to visit.
+# Poetic Quote Generator
 
-## Abbut Scrimba
+A simple web app that generates a poetic quote and a matching background image based on a person's favorite activity and place.
 
-At Scrimba our goal is to create the best possible coding school at the cost of a gym membership.
-If we succeed with this, it will give anyone who wants to become a sore developer a realistic shot at succeeding, regardless of where they live and the
-size of their wallets.
-The Frontend Developer Career Path aims to teach you everything you need to become a Junior Developer, or you could take a deep-dive with one of our
-advanced courses.
+## Features
+- Fetches a random background image from Unsplash based on `favoritePlace`.
+- Generates a poetic quote in the style of Oscar Wilde using an AI prompt (`favoriteActivity` + `favoritePlace`).
+- Displays the author's avatar, name, and the current month and year.
+- Uses `localStorage` to cache the last generated quote for the same prompt.
 
-- [Our courses] (https://scrimba.com/allcourses)
-- [The Frontend Career Path] (https://scrimba.com/learn/frontend)
-- [Become a Scrimba Pro member] (https://scrimba.com/pricing)
+## Technologies Used
+- HTML5
+- CSS3 (Google Fonts)
+- Vanilla JavaScript (ES Modules)
+- Unsplash API & OpenAI API (via Scrimba proxy)
 
-Happy Coding!
-
-activities and places to visit.
-
-of a gym membership!
+## How to Customize
+Open `index.js` and update the following variables:
+```javascript
+let name = "Your Name"
+let favoriteActivity = "your favorite activity"
+let favoritePlace = "your favorite place"
+let temperature = 1 // Value between 0 and 1 (higher = more creative)
