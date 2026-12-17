@@ -2,6 +2,9 @@
 
 A simple web app that generates a poetic quote and a matching background image based on a person's favorite activity and place.
 
+## Live Demo
+👉 [View Live Site](https://gdrnawodya.github.io/poetic-phrase-generator/)
+
 ## Features
 - Fetches a random background image from Unsplash based on `favoritePlace`.
 - Generates a poetic quote in the style of Oscar Wilde using an AI prompt (`favoriteActivity` + `favoritePlace`).
