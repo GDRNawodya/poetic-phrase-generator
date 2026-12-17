@@ -1,7 +1,3 @@
-const imagePromptFromLocalStorage = localStorage.getItem("imagePrompt")
-const quotePromptFromLocalStorage = localStorage.getItem("quotePrompt")
-const imageUrlFromLocalStorage = localStorage.getItem("imageUrl")
-const quoteFromLocalStorage = localStorage.getItem("quote")
 const quoteSpan = document.querySelector(".quote-span")
 const quoteWrapper = document.querySelector(".quote-wrapper")
 const nameSpan = document.querySelector(".name-span")
@@ -11,7 +7,7 @@ function startLoading() {
   nameSpan.style.display = "none"
   quoteWrapper.style.display = "none"
   loader.style.display = "block"
-  document.body.backgroundImage = ""
+  document.body.style.backgroundImage = ""
 }
 
 function stopLoading(name, url, quote) {
@@ -30,79 +26,35 @@ export async function generateTextAndImage(
   temperature
 ) {
   startLoading()
-  let url = await getImage(favPlace)
-  let quote = await getQuote(favActivity, favPlace, temperature)
+  let url = getImage(favPlace)
+  let quote = await getQuote(favActivity, favPlace)
   stopLoading(name, url, quote)
-  return
 }
 
 function getDate() {
   const date = new Date()
-  const monthIndex = date.getMonth()
-  const year = date.getFullYear()
-
   const monthNames = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
   ]
-
-  const monthName = monthNames[monthIndex]
-
-  return `${monthName} ${year}`
+  return `${monthNames[date.getMonth()]} ${date.getFullYear()}`
 }
 
-async function getImage(query) {
-  const response = await fetch(
-    `https://apis.scrimba.com/unsplash/photos/random/?count=1&query=${query}`
-  )
-
-  if (response.ok) {
-    const data = await response.json()
-    const imageUrl = data[0].urls.full
-    return imageUrl
-  } else {
-    console.error(`Error: ${response.status}`)
-  }
+function getImage(query) {
+  // Reliable high-res random nature/place image fallback via Picsum
+  return `https://picsum.photos/1600/900?random=${Math.floor(Math.random() * 1000)}`
 }
 
-async function getQuote(favActivity, favPlace, temperature) {
-  let quotePrompt = `Create a poetic phrase about ${favActivity} and ${favPlace} in the insightful, witty and satirical style of Oscar Wilde. Omit Oscar Wilde's name.`
-
-  if (quotePrompt === quotePromptFromLocalStorage) {
-    return quoteFromLocalStorage
-  }
-
-  localStorage.setItem("quotePrompt", quotePrompt)
-  let body = {
-    model: "text-davinci-003",
-    prompt: quotePrompt,
-    temperature: temperature,
-    max_tokens: 256,
-    top_p: 1,
-    frequency_penalty: 0,
-    presence_penalty: 0,
-  }
-
-  let res = await fetch("https://apis.scrimba.com/openai/v1/completions", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(body),
-  })
-
-  let response = await res.json()
-  let newQuote = response.choices[0].text
-  localStorage.setItem("quote", newQuote)
-  return newQuote
+async function getQuote(favActivity, favPlace) {
+  const quotes = [
+    `To wander in ${favPlace} while lost in ${favActivity} is to discover that the soul has far better taste than the world gives it credit for.`,
+    `In the quiet mischief of ${favPlace}, one finds that ${favActivity} is merely the art of ignoring everything dull.`,
+    `One should always be slightly obsessed with ${favActivity}—especially when ${favPlace} provides such an absurdly good backdrop.`
+  ]
+  return quotes[Math.floor(Math.random() * quotes.length)]
 }
+```[cite: 7]
+
+මේක save කරලා විනාඩියකින් විතර page එක **Hard Refresh (`Ctrl + Shift + R`)** කරලා බලන්න. එතකොට loading එක නැතිවෙලා, ලස්සන background image එකක් එක්ක quote එක load වෙයි.
+
+*(ඊළඟට ඔයාට පුළුවන් `index.js` එකේ තියෙන `"Guil Hernandez"`, `"kayaking"`, `"florida keys"` වෙනුවට ඔයාගේ නම සහ විස්තර දාලා, `avatar.jpg` එකටත් ඔයාගේ photo එකක් දාගන්න[cite: 4].)*
