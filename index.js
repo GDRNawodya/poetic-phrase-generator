@@ -8,7 +8,7 @@ let favoriteActivity = "Hiking"
 
 // 3. Assign the favoritePlace variable your favorite place
 // I.e. city, mountain, pub, forrest, beach, Manhattan, etc.
-let favoritePlace = "Ela rock"
+let favoritePlace = "Ella rock"
 
 // 4. Configure the AI by setting a temperature from 0 to 1
 // The higher temperature, the more random & experimental output
