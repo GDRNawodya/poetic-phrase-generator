@@ -41,7 +41,6 @@ function getDate() {
 }
 
 function getImage(query) {
-  // Reliable high-res random nature/place image fallback via Picsum
   return `https://picsum.photos/1600/900?random=${Math.floor(Math.random() * 1000)}`
 }
 
@@ -53,8 +52,3 @@ async function getQuote(favActivity, favPlace) {
   ]
   return quotes[Math.floor(Math.random() * quotes.length)]
 }
-```[cite: 7]
-
-මේක save කරලා විනාඩියකින් විතර page එක **Hard Refresh (`Ctrl + Shift + R`)** කරලා බලන්න. එතකොට loading එක නැතිවෙලා, ලස්සන background image එකක් එක්ක quote එක load වෙයි.
-
-*(ඊළඟට ඔයාට පුළුවන් `index.js` එකේ තියෙන `"Guil Hernandez"`, `"kayaking"`, `"florida keys"` වෙනුවට ඔයාගේ නම සහ විස්තර දාලා, `avatar.jpg` එකටත් ඔයාගේ photo එකක් දාගන්න[cite: 4].)*
